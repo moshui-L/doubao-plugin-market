@@ -28,14 +28,14 @@ github-plugin-market/
 ## 一、把这个仓库推到 GitHub（一次性）
 
 1. 在 GitHub 新建一个 **public** 仓库（名字随意，如 `doubao-plugin-market`），不要勾选自动生成 README。
-2. 在本目录下执行（把 `<你的账号>` 换成实际用户名）：
+2. 本仓库已经推送到 `moshui-L/doubao-plugin-market`，无需再执行；下面是首次推送的原始步骤，仅作参考：
 
 ```powershell
 git init
 git add .
 git commit -m "init: github plugin market"
 git branch -M main
-git remote add origin https://github.com/<你的账号>/doubao-plugin-market.git
+git remote add origin https://github.com/moshui-L/doubao-plugin-market.git
 git push -u origin main
 ```
 
