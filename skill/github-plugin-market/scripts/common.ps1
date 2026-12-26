@@ -403,16 +403,17 @@ function Get-Index([switch]$Force) {
         $variants = @($url)
         $mm = [regex]::Match($url, '^https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$')
         if ($mm.Success) { $variants += "https://cdn.jsdelivr.net/gh/$($mm.Groups[1].Value)/$($mm.Groups[2].Value)@$($mm.Groups[3].Value)/$($mm.Groups[4].Value)" }
-        foreach ($vu in $variants) {
-            for ($attempt = 0; $attempt -lt 3 -and -not $okDl; $attempt++) {
+        # 镜像轮询（每轮 raw → jsDelivr 各试一次，重试更快）：raw 偶发断连/卡住时尽快落到 jsDelivr
+        for ($round = 0; $round -lt 3 -and -not $okDl; $round++) {
+            foreach ($vu in $variants) {
+                if ($okDl) { break }
                 try {
                     Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
-                    & curl.exe -fsSL --max-time 90 -A 'doubao-github-plugin-market-skill' -o $tmp $vu 2>$null
+                    & curl.exe -fsSL --connect-timeout 8 --max-time 100 --speed-limit 1500 --speed-time 15 -A 'doubao-github-plugin-market-skill' -o $tmp $vu 2>$null
                     if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $tmp) -and ((Get-Item -LiteralPath $tmp).Length -gt 50)) { $okDl = $true }
                 } catch { }
                 if (-not $okDl) { Start-Sleep -Seconds 2 }
             }
-            if ($okDl) { break }
         }
         if ($okDl) {
             Move-Item -LiteralPath $tmp -Destination $cache -Force
