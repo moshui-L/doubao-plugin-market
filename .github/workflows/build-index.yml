@@ -45,5 +45,8 @@ jobs:
             echo "索引无变化，无需提交"
           else
             git commit -m "chore: rebuild plugin index [skip ci]"
-            git push
+            # 构建期间若有人往 main 推了新提交，先把本次索引提交变基到最新 main 再推
+            git fetch origin main
+            git rebase -X theirs origin/main
+            git push origin HEAD:main
           fi
