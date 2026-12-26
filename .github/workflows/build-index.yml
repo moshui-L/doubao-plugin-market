@@ -31,7 +31,7 @@ jobs:
       - name: Build index
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/build_index.mjs --registry-max-pages 40
+        run: node scripts/build_index.mjs --registry-max-pages 8
 
       - name: Show stats
         run: cat index/stats.json
