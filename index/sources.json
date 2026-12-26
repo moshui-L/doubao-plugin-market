@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "description": "GitHub 插件市场 curated 索引的收录与打分规则。可安装性只由确定性规则判定，模型摘要不参与。",
+  "queries": [
+    { "q": "topic:mcp-server", "pages": 2 },
+    { "q": "topic:mcp", "pages": 2 },
+    { "q": "topic:model-context-protocol", "pages": 2 },
+    { "q": "topic:claude-skills", "pages": 2 },
+    { "q": "topic:agent-skills", "pages": 1 },
+    { "q": "topic:claude-code-plugin", "pages": 1 },
+    { "q": "topic:dsh-plugin", "pages": 1 }
+  ],
+  "github": {
+    "perPage": 100,
+    "sort": "stars",
+    "searchSleepMs": 6500
+  },
+  "registry": {
+    "enabled": true,
+    "url": "https://registry.modelcontextprotocol.io/v0.1/servers",
+    "maxPages": 60,
+    "pageDelayMs": 150
+  },
+  "officialOwners": [
+    "modelcontextprotocol", "anthropics", "github", "microsoft", "awslabs", "aws",
+    "google", "googleworkspace", "openai", "cloudflare", "stripe", "supabase", "vercel",
+    "notion", "slack", "atlassian", "linear", "figma", "canva", "paypal",
+    "mongodb", "redis", "elastic", "sentry", "datadog", "twilio", "shopify", "hubspot",
+    "zapier", "exa", "browserbase", "apify", "neon", "upstash", "firecrawl", "cohere", "mistralai"
+  ],
+  "trust": {
+    "official": 30,
+    "stars": [
+      { "min": 5000, "score": 30 },
+      { "min": 1000, "score": 24 },
+      { "min": 300, "score": 18 },
+      { "min": 100, "score": 12 },
+      { "min": 20, "score": 6 }
+    ],
+    "recentPushDays": 180,
+    "recentPushScore": 15,
+    "stalePushDays": 365,
+    "stalePushScore": 5,
+    "license": 10,
+    "installHint": 15,
+    "tiers": [
+      { "min": 70, "name": "mature", "label": "成熟 / 官方" },
+      { "min": 40, "name": "active", "label": "社区活跃" },
+      { "min": 0, "name": "experimental", "label": "实验性" }
+    ]
+  },
+  "blocklist": [],
+  "limits": {
+    "rawConcurrency": 10,
+    "rawTimeoutMs": 8000
+  }
+}

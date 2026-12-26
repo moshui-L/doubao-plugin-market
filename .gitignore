@@ -1,0 +1,12 @@
+# 本地运行产物
+*.log
+
+# Skill 运行期产物
+skill/github-plugin-market/data/
+skill/github-plugin-market/backups/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

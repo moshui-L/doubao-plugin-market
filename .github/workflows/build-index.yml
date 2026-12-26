@@ -1,0 +1,49 @@
+name: Build plugin index
+
+on:
+  schedule:
+    - cron: '17 2 * * *' # 每天 UTC 02:17（北京时间 10:17）自动重建
+  workflow_dispatch: # 也可以在 Actions 页面手动点 Run workflow
+  push:
+    paths:
+      - 'index/sources.json'
+      - 'scripts/build_index.mjs'
+      - '.github/workflows/build-index.yml'
+
+permissions:
+  contents: write # 提交新的 index/plugins.json 需要写权限（仓库 Settings → Actions → General → Workflow permissions）
+
+concurrency:
+  group: build-plugin-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build_index.mjs --registry-max-pages 40
+
+      - name: Show stats
+        run: cat index/stats.json
+
+      - name: Commit updated index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index/plugins.json index/stats.json
+          if git diff --cached --quiet; then
+            echo "索引无变化，无需提交"
+          else
+            git commit -m "chore: rebuild plugin index [skip ci]"
+            git push
+          fi

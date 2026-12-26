@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-25T15:32:14.737Z",
+  "stats": {
+    "total": 1633,
+    "byKind": {
+      "mcp-http": 802,
+      "mcp-stdio": 80,
+      "reference": 693,
+      "skill": 58
+    },
+    "byTier": {
+      "mature": 81,
+      "active": 732,
+      "experimental": 820
+    },
+    "official": 26,
+    "registry_servers": 800
+  }
+}
