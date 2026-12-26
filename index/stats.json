@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-26T02:41:04.581Z",
+  "generated_at": "2026-12-26T02:51:54.624Z",
   "stats": {
-    "total": 4645,
+    "total": 1633,
     "byKind": {
-      "mcp-http": 3683,
-      "mcp-stdio": 216,
-      "reference": 689,
+      "mcp-http": 804,
+      "mcp-stdio": 81,
+      "reference": 691,
       "skill": 57
     },
     "byTier": {
-      "mature": 83,
-      "active": 731,
-      "experimental": 3831
+      "mature": 81,
+      "active": 732,
+      "experimental": 820
     },
-    "official": 27,
-    "registry_servers": 4000
+    "official": 26,
+    "registry_servers": 800
   }
 }
