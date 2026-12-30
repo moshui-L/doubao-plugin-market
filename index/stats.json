@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T09:30:17.372Z",
+  "generated_at": "2026-12-30T09:18:23.501Z",
   "stats": {
     "total": 1629,
     "byKind": {
       "mcp-http": 800,
       "mcp-stdio": 82,
-      "reference": 688,
-      "skill": 59
+      "reference": 689,
+      "skill": 58
     },
     "byTier": {
       "mature": 83,
