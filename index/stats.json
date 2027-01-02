@@ -1,17 +1,17 @@
 {
-  "generated_at": "2027-01-01T09:44:14.225Z",
+  "generated_at": "2027-01-02T09:06:40.965Z",
   "stats": {
-    "total": 1627,
+    "total": 1628,
     "byKind": {
-      "mcp-http": 799,
-      "mcp-stdio": 82,
-      "reference": 688,
-      "skill": 58
+      "mcp-http": 800,
+      "mcp-stdio": 80,
+      "reference": 691,
+      "skill": 57
     },
     "byTier": {
       "mature": 84,
-      "active": 727,
-      "experimental": 816
+      "active": 726,
+      "experimental": 818
     },
     "official": 26,
     "registry_servers": 800
